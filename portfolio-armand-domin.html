@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Armand Domin — Minimaker</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --white: #FAFAF8;
+      --black: #111110;
+      --grey-100: #F2F1EF;
+      --grey-200: #E4E3DF;
+      --grey-400: #9B9A96;
+      --accent: #E8502A;
+      --accent-light: #FDF1EE;
+      --serif: 'DM Serif Display', Georgia, serif;
+      --sans: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--white);
+      color: var(--black);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 48px;
+      background: rgba(250,250,248,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--grey-200);
+    }
+
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+      color: var(--black);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--grey-400);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--black); }
+
+    .nav-cta {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--white);
+      background: var(--black);
+      padding: 10px 22px;
+      border-radius: 100px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--accent); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 120px 48px 80px;
+      gap: 60px;
+    }
+
+    .hero-text { max-width: 520px; }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.1s ease forwards;
+    }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.8rem, 5vw, 4.2rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.25s ease forwards;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--grey-400);
+      max-width: 400px;
+      margin-bottom: 40px;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.4s ease forwards;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.55s ease forwards;
+    }
+
+    .btn-primary {
+      background: var(--black);
+      color: var(--white);
+      padding: 14px 30px;
+      border-radius: 100px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--accent); transform: translateY(-2px); }
+
+    .btn-secondary {
+      color: var(--black);
+      font-size: 0.88rem;
+      font-weight: 400;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: gap 0.2s;
+    }
+    .btn-secondary:hover { gap: 14px; }
+
+    .hero-visual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      opacity: 0;
+      animation: fadeIn 1s 0.5s ease forwards;
+    }
+
+    .thumb-card {
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      background: var(--grey-100);
+      aspect-ratio: 16/9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .thumb-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+    }
+
+    .thumb-card:nth-child(1) { grid-column: span 2; aspect-ratio: 16/7; }
+
+    .thumb-inner {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-size: 0.9rem;
+      color: var(--grey-400);
+      flex-direction: column;
+      gap: 8px;
+      padding: 16px;
+    }
+
+    /* Fake thumbnail designs */
+    .thumb-1 {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      color: white;
+    }
+    .thumb-2 { background: linear-gradient(135deg, #ff6b6b, #feca57); }
+    .thumb-3 { background: linear-gradient(135deg, #2d3436, #636e72); }
+    .thumb-4 { background: linear-gradient(135deg, #00b894, #00cec9); }
+
+    .thumb-label {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(8px);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: white;
+      letter-spacing: 0.04em;
+    }
+
+    .thumb-play {
+      width: 36px;
+      height: 36px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 6px;
+    }
+
+    /* ── STATS ── */
+    .stats {
+      border-top: 1px solid var(--grey-200);
+      border-bottom: 1px solid var(--grey-200);
+      padding: 48px;
+      display: flex;
+      justify-content: space-around;
+      gap: 32px;
+      background: var(--grey-100);
+    }
+
+    .stat {
+      text-align: center;
+      opacity: 0;
+      animation: fadeUp 0.6s ease forwards;
+    }
+
+    .stat-num {
+      font-family: var(--serif);
+      font-size: 2.8rem;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--black);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--grey-400);
+      margin-top: 6px;
+    }
+
+    /* ── SECTION TITLES ── */
+    .section-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-tag {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    /* ── WORK / PORTFOLIO ── */
+    .work {
+      padding: 100px 48px;
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .work-item {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--grey-100);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .work-item:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.12);
+    }
+
+    .work-item:nth-child(1) { grid-column: span 2; }
+
+    .work-thumb {
+      aspect-ratio: 16/9;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .wt1 { background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); }
+    .wt2 { background: linear-gradient(135deg, #f7971e, #ffd200); }
+    .wt3 { background: linear-gradient(135deg, #834d9b, #d04ed6); }
+    .wt4 { background: linear-gradient(135deg, #11998e, #38ef7d); }
+    .wt5 { background: linear-gradient(135deg, #c94b4b, #4b134f); }
+
+    .work-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      opacity: 0;
+      transition: opacity 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      font-weight: 500;
+    }
+
+    .work-item:hover .work-overlay { opacity: 1; }
+
+    .work-info {
+      padding: 18px 20px;
+    }
+
+    .work-title {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      margin-bottom: 4px;
+    }
+
+    .work-meta {
+      font-size: 0.78rem;
+      color: var(--grey-400);
+    }
+
+    /* ── PROCESS ── */
+    .process {
+      padding: 100px 48px;
+      background: var(--grey-100);
+    }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      margin-top: 60px;
+    }
+
+    .step {
+      position: relative;
+    }
+
+    .step-num {
+      font-family: var(--serif);
+      font-size: 3.5rem;
+      color: var(--grey-200);
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+
+    .step-title {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+
+    .step-desc {
+      font-size: 0.88rem;
+      color: var(--grey-400);
+      line-height: 1.7;
+    }
+
+    .step::after {
+      content: '→';
+      position: absolute;
+      right: -16px;
+      top: 12px;
+      color: var(--grey-200);
+      font-size: 1.5rem;
+    }
+
+    .step:last-child::after { display: none; }
+
+    /* ── ABOUT ── */
+    .about {
+      padding: 100px 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-visual {
+      background: var(--grey-100);
+      border-radius: 20px;
+      aspect-ratio: 4/5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-visual-inner {
+      font-family: var(--serif);
+      font-size: 5rem;
+      opacity: 0.15;
+    }
+
+    .about-badge {
+      position: absolute;
+      bottom: 24px;
+      right: 24px;
+      background: var(--black);
+      color: var(--white);
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .about-text h2 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3vw, 2.6rem);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 24px;
+    }
+
+    .about-text p {
+      color: var(--grey-400);
+      margin-bottom: 20px;
+      font-size: 0.97rem;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 32px;
+    }
+
+    .skill-tag {
+      background: var(--grey-100);
+      border: 1px solid var(--grey-200);
+      padding: 8px 16px;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    /* ── CONTACT ── */
+    .contact {
+      padding: 100px 48px;
+      background: var(--black);
+      color: var(--white);
+      text-align: center;
+    }
+
+    .contact h2 {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .contact h2 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .contact p {
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 44px;
+      font-size: 1rem;
+      max-width: 460px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .contact-actions {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-light {
+      background: var(--white);
+      color: var(--black);
+      padding: 14px 32px;
+      border-radius: 100px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-light:hover { background: var(--accent); color: white; transform: translateY(-2px); }
+
+    .btn-ghost {
+      border: 1px solid rgba(255,255,255,0.2);
+      color: var(--white);
+      padding: 14px 32px;
+      border-radius: 100px;
+      font-size: 0.88rem;
+      font-weight: 400;
+      text-decoration: none;
+      transition: border-color 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 28px 48px;
+      background: var(--black);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: rgba(255,255,255,0.3);
+      font-size: 0.8rem;
+    }
+
+    .footer-logo {
+      font-family: var(--serif);
+      color: rgba(255,255,255,0.7);
+      font-size: 1rem;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* Intersection observer animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 18px 24px; }
+      .nav-links { display: none; }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 100px 24px 60px;
+        gap: 48px;
+      }
+
+      .hero-visual { grid-template-columns: 1fr 1fr; }
+      .thumb-card:nth-child(1) { grid-column: span 2; }
+
+      .stats { flex-direction: column; gap: 24px; padding: 40px 24px; }
+
+      .work { padding: 60px 24px; }
+      .work-grid { grid-template-columns: 1fr; }
+      .work-item:nth-child(1) { grid-column: span 1; }
+
+      .process { padding: 60px 24px; }
+      .process-steps { grid-template-columns: 1fr 1fr; }
+      .step::after { display: none; }
+
+      .about { grid-template-columns: 1fr; padding: 60px 24px; gap: 40px; }
+
+      .contact { padding: 60px 24px; }
+
+      footer { flex-direction: column; gap: 12px; text-align: center; padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Armand Domin</a>
+    <ul class="nav-links">
+      <li><a href="#work">Travaux</a></li>
+      <li><a href="#process">Processus</a></li>
+      <li><a href="#about">À propos</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Me contacter</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <span class="hero-tag">✦ Minimaker YouTube</span>
+      <h1>Des miniatures qui <em>captivent</em> au premier regard.</h1>
+      <p class="hero-desc">Je crée des miniatures YouTube percutantes qui maximisent le taux de clic et reflètent l'identité unique de chaque créateur.</p>
+      <div class="hero-actions">
+        <a href="#work" class="btn-primary">Voir mes créations</a>
+        <a href="#contact" class="btn-secondary">Travailler ensemble <span>→</span></a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="thumb-card thumb-1">
+        <div class="thumb-inner">
+          <div class="thumb-play">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="white"><polygon points="3,1 13,7 3,13"/></svg>
+          </div>
+          <span style="color:rgba(255,255,255,0.6);font-family:var(--sans);font-size:0.7rem">Miniature principale</span>
+        </div>
+        <span class="thumb-label">Projet vedette</span>
+      </div>
+      <div class="thumb-card thumb-2">
+        <div class="thumb-inner">
+          <span style="color:rgba(255,255,255,0.7);font-size:0.7rem;font-family:var(--sans)">YouTube</span>
+        </div>
+        <span class="thumb-label">Série A</span>
+      </div>
+      <div class="thumb-card thumb-3">
+        <div class="thumb-inner">
+          <span style="color:rgba(255,255,255,0.7);font-size:0.7rem;font-family:var(--sans)">YouTube</span>
+        </div>
+        <span class="thumb-label">Série B</span>
+      </div>
+      <div class="thumb-card thumb-4">
+        <div class="thumb-inner">
+          <span style="color:rgba(255,255,255,0.7);font-size:0.7rem;font-family:var(--sans)">YouTube</span>
+        </div>
+        <span class="thumb-label">Série C</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat reveal">
+      <div class="stat-num">200+</div>
+      <div class="stat-label">Miniatures créées</div>
+    </div>
+    <div class="stat reveal">
+      <div class="stat-num">50+</div>
+      <div class="stat-label">Créateurs accompagnés</div>
+    </div>
+    <div class="stat reveal">
+      <div class="stat-num">8,5%</div>
+      <div class="stat-label">CTR moyen obtenu</div>
+    </div>
+    <div class="stat reveal">
+      <div class="stat-num">48h</div>
+      <div class="stat-label">Délai de livraison</div>
+    </div>
+  </div>
+
+  <!-- WORK -->
+  <section class="work" id="work">
+    <div class="section-header reveal">
+      <span class="section-tag">Portfolio</span>
+      <h2 class="section-title">Mes dernières créations</h2>
+    </div>
+
+    <div class="work-grid">
+      <div class="work-item reveal">
+        <div class="work-thumb wt1">
+          <div style="color:white;font-family:var(--serif);font-size:1.2rem;opacity:0.5;padding:24px;text-align:center">Votre miniature ici</div>
+          <div class="work-overlay">Voir le projet →</div>
+        </div>
+        <div class="work-info">
+          <div class="work-title">Projet Vedette</div>
+          <div class="work-meta">Miniature YouTube · Gaming</div>
+        </div>
+      </div>
+
+      <div class="work-item reveal">
+        <div class="work-thumb wt2">
+          <div style="color:white;font-family:var(--serif);font-size:1rem;opacity:0.5;padding:20px;text-align:center">Votre miniature ici</div>
+          <div class="work-overlay">Voir →</div>
+        </div>
+        <div class="work-info">
+          <div class="work-title">Lifestyle Series</div>
+          <div class="work-meta">Miniature YouTube · Vlog</div>
+        </div>
+      </div>
+
+      <div class="work-item reveal">
+        <div class="work-thumb wt3">
+          <div style="color:white;font-family:var(--serif);font-size:1rem;opacity:0.5;padding:20px;text-align:center">Votre miniature ici</div>
+          <div class="work-overlay">Voir →</div>
+        </div>
+        <div class="work-info">
+          <div class="work-title">Dark Edition</div>
+          <div class="work-meta">Miniature YouTube · Tech</div>
+        </div>
+      </div>
+
+      <div class="work-item reveal">
+        <div class="work-thumb wt4">
+          <div style="color:white;font-family:var(--serif);font-size:1rem;opacity:0.5;padding:20px;text-align:center">Votre miniature ici</div>
+          <div class="work-overlay">Voir →</div>
+        </div>
+        <div class="work-info">
+          <div class="work-title">Nature & Voyage</div>
+          <div class="work-meta">Miniature YouTube · Travel</div>
+        </div>
+      </div>
+
+      <div class="work-item reveal">
+        <div class="work-thumb wt5">
+          <div style="color:white;font-family:var(--serif);font-size:1rem;opacity:0.5;padding:20px;text-align:center">Votre miniature ici</div>
+          <div class="work-overlay">Voir →</div>
+        </div>
+        <div class="work-info">
+          <div class="work-title">Cinematic Red</div>
+          <div class="work-meta">Miniature YouTube · Cinéma</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process" id="process">
+    <div class="section-header reveal">
+      <span class="section-tag">Mon processus</span>
+      <h2 class="section-title">De l'idée à la miniature</h2>
+    </div>
+
+    <div class="process-steps">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <div class="step-title">Brief créatif</div>
+        <p class="step-desc">On échange sur votre vidéo, votre audience et vos objectifs pour cerner le message à transmettre.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">02</div>
+        <div class="step-title">Concept</div>
+        <p class="step-desc">Je propose des directions visuelles et on sélectionne ensemble le meilleur angle d'attaque.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">03</div>
+        <div class="step-title">Création</div>
+        <p class="step-desc">Je réalise la miniature avec soin — composition, typographie, couleurs — pour maximiser l'impact.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">04</div>
+        <div class="step-title">Livraison</div>
+        <p class="step-desc">Fichiers livrés en 48h avec révisions incluses. Votre miniature est prête à cartonner.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-visual reveal">
+      <div class="about-visual-inner">AD</div>
+      <div class="about-badge">
+        Armand Domin<br>
+        <span style="font-weight:300;color:rgba(255,255,255,0.55);font-size:0.75rem">Minimaker depuis 2021</span>
+      </div>
+    </div>
+
+    <div class="about-text reveal">
+      <h2>Passionné par l'art de <em style="font-style:italic;color:var(--accent)">faire cliquer</em></h2>
+      <p>Je suis Armand Domin, minimaker spécialisé dans la création de miniatures YouTube. Mon obsession ? Créer des visuels qui arrêtent le scroll et poussent à cliquer.</p>
+      <p>Chaque miniature est pensée comme une affiche — composition soignée, hiérarchie visuelle claire, émotion immédiate. Je travaille avec des créateurs de tous horizons, du gaming au lifestyle en passant par la tech.</p>
+      <p>Mon approche mêle stratégie éditoriale et maîtrise graphique pour produire des miniatures qui performent vraiment.</p>
+
+      <div class="skills-list">
+        <span class="skill-tag">Photoshop</span>
+        <span class="skill-tag">Illustrator</span>
+        <span class="skill-tag">Compositing</span>
+        <span class="skill-tag">Typographie</span>
+        <span class="skill-tag">Direction artistique</span>
+        <span class="skill-tag">A/B Testing</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <h2 class="reveal">Prêt à booster<br>votre <em>CTR ?</em></h2>
+    <p class="reveal">Discutons de votre projet. Une bonne miniature peut doubler votre taux de clic — commençons dès maintenant.</p>
+    <div class="contact-actions reveal">
+      <a href="mailto:contact@armanddomin.com" class="btn-light">M'envoyer un email</a>
+      <a href="#" class="btn-ghost">Voir mes tarifs</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-logo">Armand Domin</span>
+    <span>© 2026 · Tous droits réservés</span>
+    <span>Minimaker YouTube</span>
+  </footer>
+
+  <script>
+    // Intersection Observer for reveal animations
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, 80 * (entry.target.dataset.delay || 0));
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    reveals.forEach((el, i) => {
+      el.dataset.delay = i % 4;
+      observer.observe(el);
+    });
+
+    // Stagger children in groups
+    document.querySelectorAll('.process-steps .step, .stats .stat').forEach((el, i) => {
+      el.style.transitionDelay = `${i * 0.1}s`;
+    });
+  </script>
+</body>
+</html>
